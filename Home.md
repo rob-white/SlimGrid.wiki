@@ -16,10 +16,6 @@ var grid = SlimGrid()
 	.render(data);
 ```
 
-## More Examples
-
-[Click Here](https://github.com/rob-white/SlimGrid/wiki/Examples)
-
 ## To-Do
 
 - Wiki (Documentation, examples)
