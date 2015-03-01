@@ -1,8 +1,8 @@
 # Welcome to SlimGrid!
 
-A wrapper for [SlickGrid](https://github.com/mleibman/SlickGrid) to slim down the amount of time and code required to create a SlickGrid
+A wrapper for [SlickGrid](https://github.com/mleibman/SlickGrid) to slim down the amount of time and code required to create a grid
 
-## A Simple Example
+## A Very Simple Example
 
 ```javascript
 var container = $('body');
@@ -15,6 +15,10 @@ var grid = SlimGrid()
 	.primaryKey('id')
 	.render(data);
 ```
+
+## More Examples
+
+[Click Here](https://github.com/rob-white/SlimGrid/wiki/Examples)
 
 ## To-Do
 
