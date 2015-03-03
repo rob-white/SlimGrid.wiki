@@ -1,10 +1,12 @@
-## Create an Instance
+# Create an Instance
 
 ```javascript
 var grid = SlimGrid();
 ```
 
-## Public Functions - Chainable
+# Public Functions
+
+## Chainable
 
 When creating a SlimGrid, nearly every public function returns the SlimGrid object, thus nearly every function is chainable (there are few exceptions).
 
@@ -135,6 +137,8 @@ grid.<b>contextMenu</b>(<i>$contextMenu</i>)
 
 Required if you want a custom context menu to display when a user right-clicks on grid rows/cells.
 
+### Events
+
 grid.<b>onContextMenu</b>(<i>callback</i>)
 
 >`callback` - Callback function with params
@@ -216,7 +220,7 @@ If `data` parameter **is** passed, it will be applied directly to the grid and n
 
 If `data` parameter **is not** passed, SlimGrid will assume you are trying to pull in data via a remote source.
 
-## Public Functions - Not Chainable
+## Not Chainable
 
 grid.<b>getData</b>(<i></i>)
 
