@@ -4,7 +4,7 @@
 var grid = SlimGrid();
 ```
 
-## Public Functions
+## Public Functions - Chainable
 
 When creating a SlimGrid, nearly every public function returns the SlimGrid object, thus nearly every function is chainable (there are few exceptions).
 
@@ -77,7 +77,7 @@ grid.cellFormatter(function (row, cell, value, columnDef, dataContext) {
 
     // Otherwise, don't format cell and just return the value
     return value;
-    });
+});
 ```
 
 grid.<b>columnFormatter</b>(<i>callback</i>)
@@ -202,12 +202,40 @@ grid.afterRender(function (data, gridview) {
 });
 ```
 
+grid.<b>resize</b>(<i></i>)
+
+Calls the Slickgrid `.resizeCanvas()` and `.invalidate()` functions to update the grid's width. If the grid hasn't been rendered yet, this will do nothing.
+
 grid.<b>render</b>(<i>[data]</i>)
 
->`data` - Optional
+>`data` - Optional array
 
 This function will officially begin the render of the grid on the page. If the grid already exists, this function will update the grid with new data.
 
 If `data` parameter **is** passed, it will be applied directly to the grid and not attempt a remote data retrieval.
 
 If `data` parameter **is not** passed, SlimGrid will assume you are trying to pull in data via a remote source.
+
+## Public Functions - Not Chainable
+
+grid.<b>getData</b>(<i></i>)
+
+>`returns` - An array of all the data in the grid whether it's filtered or not
+
+grid.<b>getFilteredData</b>(<i></i>)
+
+>`returns` - An array of the data filtered by any input filters applied to the grid
+
+grid.<b>rowIdExists</b>(<i>rowId</i>)
+
+>`rowId` - Primary key value of the row you are checking for
+
+>`returns` - True if the row exists, false otherwise
+
+grid.<b>getSelectedRows</b>(<i></i>)
+
+>`returns` - An array of all selected rows' data
+
+grid.<b>exists</b>(<i></i>)
+
+>`returns` - True if the grid is rendered on the page, false otherwise
