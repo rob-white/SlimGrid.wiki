@@ -1,6 +1,6 @@
 When creating a SlimGrid, nearly every public function returns the SlimGrid object, thus nearly every function is chainable (there are few exceptions).
 
-_Note that the grid will not attempt to render on page until the <b>render</b> function is explicitly called._
+_Note that the grid will not attempt to render on the page until the <b>render</b> function is explicitly called._
 
 ## Create an Instance
 
@@ -66,10 +66,10 @@ A string reference to a SlickGrid selection model. Currently only "cell" and "ro
 
 grid.<b>cellFormatter</b>(<i>callback</i>)
 
->`callback` - Callback function with params _(see example below)_
+>`callback` - Callback function with params
 
 ```javascript
-grid.columnFormatter(function (row, cell, value, columnDef, dataContext) {
+grid.cellFormatter(function (row, cell, value, columnDef, dataContext) {
     // Format the cell to have red text
     if (columnDef['id'] == 'COLUMN_NAME'){
         return "<span style='color: #d62728'>" + value + "</span>";
@@ -80,6 +80,26 @@ grid.columnFormatter(function (row, cell, value, columnDef, dataContext) {
 });
 
 ```
+
+grid.<b>columnOptions</b>(<i>callback</i>)
+
+>`callback` - Callback function with params
+
+```javascript
+grid.columnOptions(function (key, column) {
+    // If column matches, update its property values
+    // Set width to 400px
+    if (key == 'COLUMN_NAME') column['width'] = 400;
+    // Hide entire column from user
+    if (key == 'COLUMN_NAME2') column['hidden'] = true;
+
+    // Return column with any changes made
+    return column;
+});
+
+```
+
+A list of all available column properties available for modification can be found in the [SlickGrid Column Option](https://github.com/mleibman/SlickGrid/wiki/Column-Options) documentation. SlimGrid adds the `hidden` property as an extra convenience.
 
 grid.<b>render</b>(<i>[data]</i>)
 
