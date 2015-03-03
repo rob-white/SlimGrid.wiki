@@ -58,7 +58,28 @@ grid.<b>showHeaderFilter</b>(<i>show</i>)
 
 If true, adds [ext.headerfilter.js plugin created by danny-sg](https://github.com/danny-sg/slickgrid-spreadsheet-plugins)
 
->`show` - Defaults to true
+grid.<b>selectionModel</b>(<i>model</i>)
+
+>`model` - Defaults to "row"
+
+A string reference to a SlickGrid selection model. Currently only "cell" and "row" are available. This will likely be updated in the future to accept an actual SlickGrid selection model, rather than a string.
+
+grid.<b>cellFormatter</b>(<i>callback</i>)
+
+>`callback` - Callback function with params _(see example below)_
+
+```javascript
+grid.columnFormatter(function (row, cell, value, columnDef, dataContext) {
+    // Format the cell to be black with white text
+    if (columnDef['id'] == 'COLUMN_NAME'){
+        return "<span style='background-color: #000; color: #FFF'>" + value + "</span>";
+    }
+
+    // Otherwise, don't format cell and just return the value
+    return value;
+});
+
+```
 
 grid.<b>render</b>(<i>[data]</i>)
 
