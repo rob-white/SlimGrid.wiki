@@ -87,7 +87,7 @@ grid.<b>columnOptions</b>(<i>callback</i>)
 
 ```javascript
 grid.columnOptions(function (key, column) {
-    // If column matches, update its property values
+    // If column matches, update its width property
     // Set width to 400px
     if (key == 'COLUMN_NAME') column['width'] = 400;
     // Hide entire column from user
@@ -100,6 +100,12 @@ grid.columnOptions(function (key, column) {
 ```
 
 A list of all available column properties available for modification can be found in the [SlickGrid Column Option](https://github.com/mleibman/SlickGrid/wiki/Column-Options) documentation. SlimGrid adds the `hidden` property as an extra convenience.
+
+grid.<b>slickgridOptions</b>(<i>options</i>)
+
+>`options` - Any grid options available for SlickGrid
+
+A list of all available slickgrid options can be found in the [Slickgrid Grid Options](https://github.com/mleibman/SlickGrid/wiki/Grid-Options) documentation.
 
 grid.<b>render</b>(<i>[data]</i>)
 
