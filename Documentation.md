@@ -70,9 +70,9 @@ grid.<b>cellFormatter</b>(<i>callback</i>)
 
 ```javascript
 grid.columnFormatter(function (row, cell, value, columnDef, dataContext) {
-    // Format the cell to be black with white text
+    // Format the cell to have red text
     if (columnDef['id'] == 'COLUMN_NAME'){
-        return "<span style='background-color: #000; color: #FFF'>" + value + "</span>";
+        return "<span style='color: #d62728'>" + value + "</span>";
     }
 
     // Otherwise, don't format cell and just return the value
