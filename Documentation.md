@@ -1,1 +1,61 @@
-# To-Do...
+When creating a SlimGrid, nearly every public function returns the SlimGrid object, thus nearly every function is chainable (there are few exceptions).
+
+_Note that the grid will not attempt to render on page until the <b>render</b> function is explicitly called._
+
+## Create an Instance
+
+```javascript
+    var grid = SlimGrid();
+```
+
+## Public Functions
+
+grid.<b>container</b>(<i>$container</i>)
+
+>`$container` - jQuery div reference
+
+Set the jQuery container reference of where the SlimGrid will reside.
+
+grid.<b>height</b>(<i>height</i>)
+
+>`height` - Defaults to 600 (px)
+
+grid.<b>primaryKey</b>(<i>key</i>)
+
+>`key` - Defaults to 'id'
+
+Set a string reference to the column that has your primary key.
+
+grid.<b>autoIncrement</b>(<i>auto</i>)
+
+>`auto` - Defaults to false
+
+If you **don't have a primary key**, set this to **true** and SlimGrid will generate a key for you.
+
+grid.<b>copyOut</b>(<i>enabled</i>)
+
+>`enabled` - Defaults to false
+
+If true, the user is able to select cells/rows and use `CTRL+C` to copy data out of the grid onto the their clipboard.
+
+grid.<b>downloadable</b>(<i>enabled</i>)
+
+>`enabled` - Defaults to true
+
+**NOTE:** Only available in modern browsers with `createObjectURL` functionality.
+
+If true, a CSV file download link is provided at the bottom of the grid. This allows users to take the grid's entire dataset to Excel, so they choose.
+
+grid.<b>render</b>(<i>[data]</i>)
+
+>`data` - Optional
+
+This function will officially begin the render of the grid on the page.
+
+If `data` parameter **is** passed, it will be applied directly to the grid and not attempt a remote data retrieval.
+
+If `data` parameter **is not** passed, SlimGrid will assume you are trying to pull in data via a remote source.
+
+
+
+<b>To be continued tomorrow....</b>
