@@ -137,6 +137,48 @@ grid.<b>contextMenu</b>(<i>$contextMenu</i>)
 
 Required if you want a custom context menu to display when a user right-clicks on grid rows/cells.
 
+grid.<b>addRow</b>(<i>row</i>)
+
+>`row` - Object with key/value for each column in the grid
+
+```javascript
+// Adds a single row to the top of the dataset (may remove this in favor of addRows)
+// In the future probably add the ability to pass at what index you want the row added
+// Maybe even option for before/after a certain primaryKey or index
+var row = { id: 290, state: "Texas", city: "Austin", road: "I-35" };
+grid.addRow(row);
+```
+
+grid.<b>addRows</b>(<i>rows</i>)
+
+>`rows` - An array of row objects
+
+```javascript
+// Adds a multiple rows to the top of the dataset
+// In the future probably add the ability to pass at what index you want the row added
+// Maybe even option for before/after a certain primaryKey or index
+var row = [
+    { id: 290, state: "Texas", city: "Austin", road: "I-35" },
+    { id: 291, state: "Texas", city: "Dallas", road: "360" }
+];
+grid.addRows(rows);
+```
+
+grid.<b>updateRow</b>(<i>rowId</i>, <i>row</i>)
+
+>`rowId` - Primary key value of the row in the grid you want to update
+
+>`row` - Object with key/value for each column in the grid
+
+```javascript
+// Finds row in the grid by primary key
+// and updates it with the passed row object
+var pk = 291;
+var row = { id: 291, state: "Texas", city: "Dallas", road: "360" };
+
+grid.updateRow(pk, row);
+```
+
 ### Events
 
 grid.<b>onContextMenu</b>(<i>callback</i>)
