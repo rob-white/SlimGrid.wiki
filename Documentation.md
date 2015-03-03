@@ -226,9 +226,9 @@ grid.<b>beforeRender</b>(<i>callback</i>)
 
 ```javascript
 grid.beforeRender(function (data) {
-    // Modify the data before the grid is rendered
+    // Create a new column called 'MONTH'
     data.forEach(function (item) {
-       item['TIMESTAMP'] = new Date(item['TIMESTAMP']).getMonth();
+       item['MONTH'] = new Date(item['TIMESTAMP']).getMonth();
     });
 
     return data;
