@@ -6,9 +6,19 @@ var grid = SlimGrid();
 
 # Public Functions
 
-## Chainable
+Most public functions for SlimGrid are a combined `getter` and `setter`. This allows nearly every function to be chainable (though there are few exceptions).
 
-When creating a SlimGrid, nearly every public function returns the SlimGrid object, thus nearly every function is chainable (there are few exceptions).
+**Example:**
+```javascript
+// Getter
+var $container = grid.container();
+// Setter
+grid.container($('body'));
+```
+
+So for the sake of brevity, if the function being documented has this functionality, it will be denoted with a **G/S**.
+
+## Chainable
 
 _Note that the grid will not attempt to render on the page until the <b>render</b> function is explicitly called._
 
@@ -24,15 +34,28 @@ grid.<b>height</b>(<i>height</i>)
 
 grid.<b>primaryKey</b>(<i>key</i>)
 
->`key` - Defaults to 'id'
+>`key` - Defaults to "id"
 
 Set a string reference to the column that has your primary key.
+
+grid.<b>columns</b>(<i>[columns]</i>)
+
+>`columns` - Optional to explicitly set columns
+
+```javascript
+// Getter
+var columns = grid.columns();
+// Setter
+grid.columns(['id', 'user', 'state', 'city']);
+```
+
+This is **not required** when creating a SlimGrid. SlimGrid will automatically use columns retrieved from any data set it receives. If you don't pass the `columns` parameter to this function, it will simply return an array of the columns of the grid.
 
 grid.<b>autoIncrement</b>(<i>auto</i>)
 
 >`auto` - Defaults to false
 
-If you **don't have a primary key**, set this to **true** and SlimGrid will generate a key for you.
+If you **don't have a primary key**, set this to **true** and SlimGrid will generate a unique key for you.
 
 grid.<b>copyOut</b>(<i>enabled</i>)
 
@@ -136,6 +159,12 @@ grid.<b>contextMenu</b>(<i>$contextMenu</i>)
 >`$contextMenu` - jQuery reference of what element will be your context menu
 
 Required if you want a custom context menu to display when a user right-clicks on grid rows/cells.
+
+grid.<b>loadingIndicator</b>(<i>$loadingIndicator</i>)
+
+>`$loadingIndicator` - jQuery reference of what element will be your loading indicatior
+
+If you want to show the user the grid is still pending data from a remote source, you can pass a jQuery reference to a loading .gif image or span element. The loading indicator will display in the bottom left of the grid, in the pager. _This will be updated in the future to allow more customized loading indicators. Right now it's pretty strict in what it can do..._
 
 grid.<b>addRow</b>(<i>row</i>)
 
