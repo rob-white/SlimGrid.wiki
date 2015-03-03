@@ -46,6 +46,20 @@ grid.<b>downloadable</b>(<i>enabled</i>)
 
 If true, a CSV file download link is provided at the bottom of the grid. This allows users to take the grid's entire dataset to Excel, so they choose.
 
+grid.<b>showColumnpicker</b>(<i>show</i>)
+
+>`show` - Defaults to false
+
+If true, adds SlickGrid column picker ability to the grid - [Example](http://mleibman.github.io/SlickGrid/examples/example4-model.html)
+
+grid.<b>showHeaderFilter</b>(<i>show</i>)
+
+>`show` - Defaults to true
+
+If true, adds [ext.headerfilter.js plugin created by danny-sg](https://github.com/danny-sg/slickgrid-spreadsheet-plugins)
+
+>`show` - Defaults to true
+
 grid.<b>render</b>(<i>[data]</i>)
 
 >`data` - Optional
@@ -55,7 +69,3 @@ This function will officially begin the render of the grid on the page.
 If `data` parameter **is** passed, it will be applied directly to the grid and not attempt a remote data retrieval.
 
 If `data` parameter **is not** passed, SlimGrid will assume you are trying to pull in data via a remote source.
-
-
-
-<b>To be continued tomorrow....</b>
