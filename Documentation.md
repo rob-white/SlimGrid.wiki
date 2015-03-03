@@ -101,11 +101,25 @@ grid.columnFormatter(function (key, column) {
 
 A list of all available column properties for modification can be found in the [SlickGrid Column Option](https://github.com/mleibman/SlickGrid/wiki/Column-Options) documentation. SlimGrid adds the `hidden` property as an extra convenience.
 
+grid.<b>rowFormatter</b>(<i>callback</i>)
+
+>`callback` - Callback function with params
+
+```javascript
+    grid.rowFormatter(function (row, dataview) {
+        // Apply CSS to an entire row
+        row['cssClasses'] = 'row-background-color row-text-color';
+        return row;
+    });
+```
+
+A list of all row properties available for modification can be found in the [SlickGrid Item Metadata](https://github.com/mleibman/SlickGrid/wiki/Providing-data-to-the-grid) documentation.
+
 grid.<b>slickgridOptions</b>(<i>options</i>)
 
 >`options` - Any grid options available for SlickGrid
 
-A list of all available slickgrid options can be found in the [Slickgrid Grid Options](https://github.com/mleibman/SlickGrid/wiki/Grid-Options) documentation.
+A list of all available SlickGrid options can be found in the [SlickGrid Grid Options](https://github.com/mleibman/SlickGrid/wiki/Grid-Options) documentation.
 
 grid.<b>ajaxOptions</b>(<i>options</i>)
 
@@ -114,6 +128,51 @@ grid.<b>ajaxOptions</b>(<i>options</i>)
 If data is not passed to the `render` function, SlimGrid will check ajaxOptions for a remote url. If its not provided the render will fail, ultimately calling the `onRenderFail` event.
 
 All available ajax options can be found in the [jQuery Ajax](http://api.jquery.com/jquery.ajax/) documentation
+
+grid.<b>contextMenu</b>(<i>$contextMenu</i>)
+
+>`$contextMenu` - jQuery reference of what element will be your context menu
+
+Required if you want a custom context menu to display when a user right-clicks on grid rows/cells.
+
+grid.<b>onContextMenu</b>(<i>callback</i>)
+
+>`callback` - Callback function with params
+
+```javascript
+    grid.onContextMenu(function (e, cell, gridview) {
+        // Do something right as the context menu displays
+        // In this case, we just select the row the user right-clicked
+        gridview.setSelectedRows([cell.row]);
+    });
+```
+
+grid.<b>onContextMenuClick</b>(<i>callback</i>)
+
+>`callback` - Callback function with params
+
+```javascript
+    grid.onContextMenuClick(function (e, selectedData) {
+        // Grab the first row of data
+        var firstRow = selectedData[0];
+        // If the target element selected has this id
+        // Call a function to display the first row
+        if ($(e.target).attr('id') == 'display-data') {
+            displayData(firstRow);
+        }
+    });
+```
+
+grid.<b>onDataviewUpdate</b>(<i>callback</i>)
+
+>`callback` - Callback function with params
+
+```javascript
+    grid.onDataviewUpdate(function (e, args, gridview) {
+        // If any data is added/removed from the grid
+        // This event will be called
+    });
+```
 
 grid.<b>beforeRender</b>(<i>callback</i>)
 
