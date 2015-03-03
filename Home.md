@@ -2,7 +2,7 @@
 
 A wrapper for [SlickGrid](https://github.com/mleibman/SlickGrid) to slim down the amount of time and code required to create a grid
 
-## A Very Simple Example
+## A Simple Example
 
 ```javascript
 var container = $('body');
