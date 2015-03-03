@@ -1,14 +1,14 @@
-When creating a SlimGrid, nearly every public function returns the SlimGrid object, thus nearly every function is chainable (there are few exceptions).
-
-_Note that the grid will not attempt to render on the page until the <b>render</b> function is explicitly called._
-
 ## Create an Instance
 
 ```javascript
-    var grid = SlimGrid();
+var grid = SlimGrid();
 ```
 
 ## Public Functions
+
+When creating a SlimGrid, nearly every public function returns the SlimGrid object, thus nearly every function is chainable (there are few exceptions).
+
+_Note that the grid will not attempt to render on the page until the <b>render</b> function is explicitly called._
 
 grid.<b>container</b>(<i>$container</i>)
 
@@ -77,8 +77,7 @@ grid.cellFormatter(function (row, cell, value, columnDef, dataContext) {
 
     // Otherwise, don't format cell and just return the value
     return value;
-});
-
+    });
 ```
 
 grid.<b>columnFormatter</b>(<i>callback</i>)
@@ -106,11 +105,12 @@ grid.<b>rowFormatter</b>(<i>callback</i>)
 >`callback` - Callback function with params
 
 ```javascript
-    grid.rowFormatter(function (row, dataview) {
-        // Apply CSS to an entire row
-        row['cssClasses'] = 'row-background-color row-text-color';
-        return row;
-    });
+grid.rowFormatter(function (row, dataview) {
+    // Apply CSS to an entire row
+    row['cssClasses'] = 'row-background-color row-text-color';
+
+    return row;
+});
 ```
 
 A list of all row properties available for modification can be found in the [SlickGrid Item Metadata](https://github.com/mleibman/SlickGrid/wiki/Providing-data-to-the-grid) documentation.
@@ -140,11 +140,11 @@ grid.<b>onContextMenu</b>(<i>callback</i>)
 >`callback` - Callback function with params
 
 ```javascript
-    grid.onContextMenu(function (e, cell, gridview) {
-        // Do something right as the context menu displays
-        // In this case, we just select the row the user right-clicked
-        gridview.setSelectedRows([cell.row]);
-    });
+grid.onContextMenu(function (e, cell, gridview) {
+    // Do something right as the context menu displays
+    // In this case, we just select the row the user right-clicked
+    gridview.setSelectedRows([cell.row]);
+});
 ```
 
 grid.<b>onContextMenuClick</b>(<i>callback</i>)
@@ -152,15 +152,15 @@ grid.<b>onContextMenuClick</b>(<i>callback</i>)
 >`callback` - Callback function with params
 
 ```javascript
-    grid.onContextMenuClick(function (e, selectedData) {
-        // Grab the first row of data
-        var firstRow = selectedData[0];
-        // If the target element selected has this id
-        // Call a function to display the first row
-        if ($(e.target).attr('id') == 'display-data') {
-            displayData(firstRow);
-        }
-    });
+grid.onContextMenuClick(function (e, selectedData) {
+    // Grab the first row of data
+    var firstRow = selectedData[0];
+    // If the target element selected has this id
+    // Call a function to display the first row
+    if ($(e.target).attr('id') == 'display-data') {
+        displayData(firstRow);
+    }
+});
 ```
 
 grid.<b>onDataviewUpdate</b>(<i>callback</i>)
@@ -168,10 +168,10 @@ grid.<b>onDataviewUpdate</b>(<i>callback</i>)
 >`callback` - Callback function with params
 
 ```javascript
-    grid.onDataviewUpdate(function (e, args, gridview) {
-        // If any data is added/removed from the grid
-        // This event will be called
-    });
+grid.onDataviewUpdate(function (e, args, gridview) {
+    // If any data is added/removed from the grid
+    // This event will be called
+});
 ```
 
 grid.<b>beforeRender</b>(<i>callback</i>)
@@ -179,14 +179,14 @@ grid.<b>beforeRender</b>(<i>callback</i>)
 >`callback` - Callback function with params
 
 ```javascript
-    grid.beforeRender(function (data) {
-        // Modify the data before the grid is rendered
-        data.forEach(function (item) {
-            item['TIMESTAMP'] = new Date(item['TIMESTAMP']).getMonth();
-        });
-
-        return data;
+grid.beforeRender(function (data) {
+    // Modify the data before the grid is rendered
+    data.forEach(function (item) {
+       item['TIMESTAMP'] = new Date(item['TIMESTAMP']).getMonth();
     });
+
+    return data;
+});
 ```
 
 grid.<b>afterRender</b>(<i>callback</i>)
@@ -194,19 +194,19 @@ grid.<b>afterRender</b>(<i>callback</i>)
 >`callback` - Callback function with params
 
 ```javascript
-    grid.afterRender(function (data, gridview) {
-        // Do something after the grid is rendered on screen
-        // gridview is the SlickGrid grid object
+grid.afterRender(function (data, gridview) {
+    // Do something after the grid is rendered on screen
+    // gridview is the SlickGrid grid object
         
-        renderCharts(data);
-    });
+    renderCharts(data);
+});
 ```
 
 grid.<b>render</b>(<i>[data]</i>)
 
 >`data` - Optional
 
-This function will officially begin the render of the grid on the page.
+This function will officially begin the render of the grid on the page. If the grid already exists, this function will update the grid with new data.
 
 If `data` parameter **is** passed, it will be applied directly to the grid and not attempt a remote data retrieval.
 
