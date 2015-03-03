@@ -107,6 +107,42 @@ grid.<b>slickgridOptions</b>(<i>options</i>)
 
 A list of all available slickgrid options can be found in the [Slickgrid Grid Options](https://github.com/mleibman/SlickGrid/wiki/Grid-Options) documentation.
 
+grid.<b>ajaxOptions</b>(<i>options</i>)
+
+>`options` - jQuery Ajax options
+
+If data is not passed to the `render` function, SlimGrid will check ajaxOptions for a remote url. If its not provided the render will fail, ultimately calling the `onRenderFail` event.
+
+All available ajax options can be found in the [jQuery Ajax](http://api.jquery.com/jquery.ajax/) documentation
+
+grid.<b>beforeRender</b>(<i>callback</i>)
+
+>`callback` - Callback function with params
+
+```javascript
+    grid.beforeRender(function (data) {
+        // Modify the data before the grid is rendered
+        data.forEach(function (item) {
+            item['TIMESTAMP'] = new Date(item['TIMESTAMP']).getMonth();
+        });
+
+        return data;
+    });
+```
+
+grid.<b>afterRender</b>(<i>callback</i>)
+
+>`callback` - Callback function with params
+
+```javascript
+    grid.afterRender(function (data, gridview) {
+        // Do something after the grid is rendered on screen
+        // gridview is the SlickGrid grid object
+        
+        renderCharts(data);
+    });
+```
+
 grid.<b>render</b>(<i>[data]</i>)
 
 >`data` - Optional
