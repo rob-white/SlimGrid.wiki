@@ -6,7 +6,7 @@ var grid = SlimGrid();
 
 # Public Functions
 
-Most public functions for SlimGrid are a combined `getter` and `setter`. This allows nearly every function to be chainable (though there are few exceptions).
+Note that most public functions for SlimGrid are a combined `getter` and `setter`. This allows nearly every function to be chainable (though there are few exceptions).
 
 **Example:**
 ```javascript
@@ -16,11 +16,9 @@ var $container = grid.container();
 grid.container($('body'));
 ```
 
-So for the sake of brevity, if the function being documented has this functionality, it will be denoted with a **G/S**.
-
 ## Chainable
 
-_Note that the grid will not attempt to render on the page until the <b>render</b> function is explicitly called._
+_The grid will not attempt to render on the page until the <b>render</b> function is explicitly called!_
 
 grid.<b>container</b>(<i>$container</i>)
 
