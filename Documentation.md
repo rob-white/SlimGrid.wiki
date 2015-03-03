@@ -173,10 +173,28 @@ grid.<b>updateRow</b>(<i>rowId</i>, <i>row</i>)
 ```javascript
 // Finds row in the grid by primary key
 // and updates it with the passed row object
+// This will eventually be updated to only need to pass the row...
 var pk = 291;
 var row = { id: 291, state: "Texas", city: "Dallas", road: "360" };
 
 grid.updateRow(pk, row);
+```
+
+grid.<b>updateRows</b>(<i>pkColumn</i>, <i>rows</i>)
+
+>`pkColumn` - String reference to primary key column
+
+>`rows` - An array of row objects
+
+```javascript
+// This will eventually be updated to only need to pass the row...
+var pkColumn = "PK_COLUMN_ID";
+var rows = [
+    { id: 291, state: "Texas", city: "Austin", road: "I-35" },
+    { id: 292, state: "Texas", city: "Dallas", road: "360" }
+];
+
+grid.updateRows(pkColumn, rows );
 ```
 
 ### Events
