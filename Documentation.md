@@ -81,12 +81,12 @@ grid.cellFormatter(function (row, cell, value, columnDef, dataContext) {
 
 ```
 
-grid.<b>columnOptions</b>(<i>callback</i>)
+grid.<b>columnFormatter</b>(<i>callback</i>)
 
 >`callback` - Callback function with params
 
 ```javascript
-grid.columnOptions(function (key, column) {
+grid.columnFormatter(function (key, column) {
     // If column matches, update its width property
     // Set width to 400px
     if (key == 'COLUMN_NAME') column['width'] = 400;
@@ -99,7 +99,7 @@ grid.columnOptions(function (key, column) {
 
 ```
 
-A list of all available column properties available for modification can be found in the [SlickGrid Column Option](https://github.com/mleibman/SlickGrid/wiki/Column-Options) documentation. SlimGrid adds the `hidden` property as an extra convenience.
+A list of all available column properties for modification can be found in the [SlickGrid Column Option](https://github.com/mleibman/SlickGrid/wiki/Column-Options) documentation. SlimGrid adds the `hidden` property as an extra convenience.
 
 grid.<b>slickgridOptions</b>(<i>options</i>)
 
