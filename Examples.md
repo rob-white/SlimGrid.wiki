@@ -1,2 +1,3 @@
-* [Simple Grid](http://rob-white.github.io/SlimGrid/examples/example-1.htm)
-* [Remote Grid](http://rob-white.github.io/SlimGrid/examples/example-3.htm)
+* [Basic Grid](http://rob-white.github.io/SlimGrid/examples/example-1.htm)
+* [Context Menu](http://rob-white.github.io/SlimGrid/examples/example-2.htm)
+* [Remote Data](http://rob-white.github.io/SlimGrid/examples/example-3.htm)
