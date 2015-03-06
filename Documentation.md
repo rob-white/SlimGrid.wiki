@@ -183,7 +183,24 @@ var rows = [
 grid.updateRows(pkColumn, rows );
 ```
 
+grid.<b>resize</b>(<i></i>)
+
+Calls the Slickgrid `.resizeCanvas()` and `.invalidate()` functions to update the grid's width. If the grid hasn't been rendered yet, this will do nothing.
+
+grid.<b>render</b>(<i>[data]</i>)
+
+>`data` - Optional array
+
+This function will officially begin the render of the grid on the page. If the grid already exists, this function will update the grid with new data.
+
+If `data` parameter **is** passed, it will be applied directly to the grid and not attempt a remote data retrieval.
+
+If `data` parameter **is not** passed, SlimGrid will assume you are trying to pull in data via a remote source.
+
+
 ### Events
+
+Nearly all events available to SlickGrid are implemented in SlimGrid. Documentation on those events can be found [here](https://github.com/mleibman/SlickGrid/wiki/Grid-Events). Events specialized for SlimGrid can be found below.
 
 grid.<b>onContextMenu</b>(<i>callback</i>)
 
@@ -251,20 +268,6 @@ grid.afterRender(function (data, gridview) {
     renderCharts(data);
 });
 ```
-
-grid.<b>resize</b>(<i></i>)
-
-Calls the Slickgrid `.resizeCanvas()` and `.invalidate()` functions to update the grid's width. If the grid hasn't been rendered yet, this will do nothing.
-
-grid.<b>render</b>(<i>[data]</i>)
-
->`data` - Optional array
-
-This function will officially begin the render of the grid on the page. If the grid already exists, this function will update the grid with new data.
-
-If `data` parameter **is** passed, it will be applied directly to the grid and not attempt a remote data retrieval.
-
-If `data` parameter **is not** passed, SlimGrid will assume you are trying to pull in data via a remote source.
 
 ## Not Chainable
 
