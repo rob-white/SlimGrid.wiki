@@ -153,20 +153,6 @@ grid.<b>loadingIndicator</b>(<i>$loadingIndicator</i>)
 
 If you want to show the user the grid is still pending data from a remote source, you can pass a jQuery reference to a loading .gif image or span element. The loading indicator will display in the bottom left of the grid, in the pager. _This will be updated in the future to allow more customized loading indicators. Right now it's pretty strict in what it can do..._
 
-grid.<b>addRow</b>(<i>row</i>)
-
->`row` - Object with key/value for each column in the grid
-
-```javascript
-// Adds a single row to the top of the dataset
-// This may be removed in favor of addRows function...
-// In the future add the ability to pass at what index
-// you want the row added. Maybe even option for before/after
-// a certain primaryKey or index
-var row = { id: 290, state: "Texas", city: "Austin", road: "I-35" };
-grid.addRow(row);
-```
-
 grid.<b>addRows</b>(<i>rows</i>)
 
 >`rows` - An array of row objects
@@ -178,22 +164,6 @@ var row = [
     { id: 291, state: "Texas", city: "Dallas", road: "360" }
 ];
 grid.addRows(rows);
-```
-
-grid.<b>updateRow</b>(<i>rowId</i>, <i>row</i>)
-
->`rowId` - Primary key value of the row in the grid you want to update
-
->`row` - Object with key/value for each column in the grid
-
-```javascript
-// Finds row in the grid by primary key
-// and updates it with the passed row object
-// This will eventually be updated to only need to pass the row...
-var pk = 291;
-var row = { id: 291, state: "Texas", city: "Dallas", road: "360" };
-
-grid.updateRow(pk, row);
 ```
 
 grid.<b>updateRows</b>(<i>pkColumn</i>, <i>rows</i>)
