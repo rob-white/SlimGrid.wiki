@@ -81,11 +81,11 @@ grid.<b>showHeaderFilter</b>(<i>show</i>)
 
 If true, adds [ext.headerfilter.js plugin created by danny-sg](https://github.com/danny-sg/slickgrid-spreadsheet-plugins)
 
-grid.<b>selectionModel</b>(<i>model</i>)
+grid.<b>selectionModel</b>(<i>selectionModel</i>)
 
->`model` - Defaults to "row"
+>`selectionModel` - Defaults to a Slick.RowSelectionModel
 
-A string reference to a SlickGrid selection model. Currently only "cell" and "row" are available. This will likely be updated in the future to accept an actual SlickGrid selection model, rather than a string.
+SlimGrid has the standard `Slick.CellSelectionModel` and `Slick.RowSelectionModel` available out of the box. Others may be customized according to the [SlickGrid Selection Model](https://github.com/mleibman/SlickGrid/wiki/Handling-selection) documentation and added to the `slick.editors.js` file.
 
 grid.<b>cellFormatter</b>(<i>callback</i>)
 
