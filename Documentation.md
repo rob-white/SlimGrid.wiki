@@ -87,12 +87,17 @@ grid.<b>selectionModel</b>(<i>selectionModel</i>)
 
 SlimGrid has the standard `Slick.CellSelectionModel` and `Slick.RowSelectionModel` available out of the box. Others may be customized according to the [SlickGrid Selection Model](https://github.com/mleibman/SlickGrid/wiki/Handling-selection) documentation and added to the `slick.editors.js` file.
 
-grid.<b>columnFormatter</b>(<i>callback</i>)
+grid.<b>columnOptions</b>(<i>callback</i>)
 
 >`callback` - Callback function with params
 
 ```javascript
-grid.columnFormatter(function (key, column) {
+grid.columnOptions(function (key, column) {
+    
+    column['formatter'] = function (row, cell, value, columnDef, dataContext) {
+        return value;
+    };
+
     // If column matches, update its width property
     // Set width to 400px
     if (key == 'COLUMN_NAME') column['width'] = 400;
