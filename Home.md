@@ -20,8 +20,3 @@ var grid = SlimGrid()
 
 * [Slickgrid](https://github.com/mleibman/SlickGrid) - and all of its dependencies
 * [Underscore.js](http://underscorejs.org/)
-
-## To-Do
-
-- Wiki (Documentation, examples)
-- Remove dependency to underscore.js
