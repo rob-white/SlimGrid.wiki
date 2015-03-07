@@ -152,9 +152,7 @@ If `data` parameter **is not** passed, SlimGrid will assume you are trying to pu
 
 ### Events
 
-Nearly all events available to SlickGrid are implemented in SlimGrid. Documentation on those events can be found [here](https://github.com/mleibman/SlickGrid/wiki/Grid-Events).
-
-Events can be applied to the grid in the following way
+Events are applied to the grid in the following way:
 
 ```javascript
 grid.events(function(events){
@@ -169,7 +167,9 @@ grid.events(function(events){
 });
 ```
 
-Documentation for SlimGrid specific events can be found below.
+Nearly all events available to SlickGrid are implemented in SlimGrid. Documentation on SlickGrid events can be found [here](https://github.com/mleibman/SlickGrid/wiki/Grid-Events).
+
+Documentation for SlimGrid specific events can be found below:
 
 events.<b>onContextMenu</b>
 
