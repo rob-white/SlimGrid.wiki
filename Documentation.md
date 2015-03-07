@@ -26,16 +26,6 @@ grid.<b>container</b>(<i>$container</i>)
 
 Set the jQuery container reference of where the SlimGrid will reside.
 
-grid.<b>height</b>(<i>height</i>)
-
->`height` - Defaults to 600 (px)
-
-grid.<b>primaryKey</b>(<i>key</i>)
-
->`key` - Defaults to "id"
-
-Set a string reference to the column that has your primary key.
-
 grid.<b>columns</b>(<i>[columns]</i>)
 
 >`columns` - Optional to explicitly set columns
@@ -48,44 +38,6 @@ grid.columns(['id', 'user', 'state', 'city']);
 ```
 
 This is **not required** when creating a SlimGrid. SlimGrid will automatically use columns retrieved from any data set it receives. If you don't pass the `columns` parameter to this function, it will simply return an array of the columns of the grid.
-
-grid.<b>autoIncrement</b>(<i>auto</i>)
-
->`auto` - Defaults to false
-
-If you **don't have a primary key**, set this to **true** and SlimGrid will generate a unique key for you.
-
-grid.<b>copyOut</b>(<i>enabled</i>)
-
->`enabled` - Defaults to false
-
-If true, the user is able to select cells/rows and use `CTRL+C` to copy data out of the grid onto the their clipboard.
-
-grid.<b>downloadable</b>(<i>enabled</i>)
-
->`enabled` - Defaults to true
-
-**NOTE:** Only available in modern browsers with `createObjectURL` functionality.
-
-If true, a CSV file download link is provided at the bottom of the grid. This allows users to take the grid's entire dataset to Excel, so they choose.
-
-grid.<b>showColumnpicker</b>(<i>show</i>)
-
->`show` - Defaults to false
-
-If true, adds SlickGrid column picker ability to the grid - [Example](http://mleibman.github.io/SlickGrid/examples/example4-model.html)
-
-grid.<b>showHeaderFilter</b>(<i>show</i>)
-
->`show` - Defaults to true
-
-If true, adds [ext.headerfilter.js plugin created by danny-sg](https://github.com/danny-sg/slickgrid-spreadsheet-plugins)
-
-grid.<b>showPagerStats</b>(<i>show</i>)
-
->`show` - Defaults to true
-
-If true, shows statistics in the SlickGrid pager when selecting a range of cells.
 
 grid.<b>selectionModel</b>(<i>selectionModel</i>)
 
@@ -133,19 +85,13 @@ grid.rowFormatter(function (row, dataview) {
 
 A list of all row properties available for modification can be found in the [SlickGrid Item Metadata](https://github.com/mleibman/SlickGrid/wiki/Providing-data-to-the-grid) documentation.
 
-grid.<b>slickgridOptions</b>(<i>options</i>)
+grid.<b>gridOptions</b>(<i>options</i>)
 
->`options` - Any grid options available for SlickGrid
+>`options` - Any grid options available for SlickGrid/SlimGrid
 
 A list of all available SlickGrid options can be found in the [SlickGrid Grid Options](https://github.com/mleibman/SlickGrid/wiki/Grid-Options) documentation.
 
-grid.<b>ajaxOptions</b>(<i>options</i>)
-
->`options` - jQuery Ajax options
-
-If data is not passed to the `render` function, SlimGrid will check ajaxOptions for a remote url. If its not provided the render will fail, ultimately calling the `onRenderFail` event.
-
-All available ajax options can be found in the [jQuery Ajax](http://api.jquery.com/jquery.ajax/) documentation
+A list of all available SlimGrid options can be found in the SlimGrid Grid Options documentation.
 
 grid.<b>contextMenu</b>(<i>$contextMenu</i>)
 
@@ -206,26 +152,39 @@ If `data` parameter **is not** passed, SlimGrid will assume you are trying to pu
 
 ### Events
 
-Nearly all events available to SlickGrid are implemented in SlimGrid. Documentation on those events can be found [here](https://github.com/mleibman/SlickGrid/wiki/Grid-Events). Events specialized for SlimGrid can be found below.
+Nearly all events available to SlickGrid are implemented in SlimGrid. Documentation on those events can be found [here](https://github.com/mleibman/SlickGrid/wiki/Grid-Events).
 
-grid.<b>onContextMenu</b>(<i>callback</i>)
-
->`callback` - Callback function with params
+Events can be applied to the grid in the following way
 
 ```javascript
-grid.onContextMenu(function (e, cell, gridview) {
-    // Do something right as the context menu displays
-    // In this case, we just select the row the user right-clicked
-    gridview.setSelectedRows([cell.row]);
+grid.events(function(events){
+    events.onContextMenu = function(e, args, cell, gridview){
+        // Do something when the context menu shows
+    };
+    events.onContextMenuClick = function(e, selectedData){
+        // Do something on context menu click
+    };
+
+    return events;
 });
 ```
 
-grid.<b>onContextMenuClick</b>(<i>callback</i>)
+Documentation for SlimGrid specific events can be found below.
 
->`callback` - Callback function with params
+events.<b>onContextMenu</b>
 
 ```javascript
-grid.onContextMenuClick(function (e, selectedData) {
+events.onContextMenu = function (e, args, cell, gridview) {
+    // Do something right as the context menu displays
+    // In this case, we just select the row the user right-clicked
+    gridview.setSelectedRows([cell.row]);
+};
+```
+
+events.<b>onContextMenuClick</b>
+
+```javascript
+events.onContextMenuClick = function (e, selectedData) {
     // Grab the first row of data
     var firstRow = selectedData[0];
     // If the target element selected has this id
@@ -233,46 +192,40 @@ grid.onContextMenuClick(function (e, selectedData) {
     if ($(e.target).attr('id') == 'display-data') {
         displayData(firstRow);
     }
-});
+};
 ```
 
-grid.<b>onDataviewUpdate</b>(<i>callback</i>)
-
->`callback` - Callback function with params
+events.<b>onDataviewUpdate</b>
 
 ```javascript
-grid.onDataviewUpdate(function (e, args, gridview) {
+events.onDataviewUpdate = function (e, args, gridview) {
     // If any data is added/removed from the grid
     // This event will be called
-});
+};
 ```
 
-grid.<b>beforeRender</b>(<i>callback</i>)
-
->`callback` - Callback function with params
+events.<b>beforeRender</b>
 
 ```javascript
-grid.beforeRender(function (data) {
+events.beforeRender = function (data) {
     // Create a new column called 'MONTH'
     data.forEach(function (item) {
        item['MONTH'] = new Date(item['TIMESTAMP']).getMonth();
     });
 
     return data;
-});
+};
 ```
 
-grid.<b>afterRender</b>(<i>callback</i>)
-
->`callback` - Callback function with params
+grid.<b>afterRender</b>
 
 ```javascript
-grid.afterRender(function (data, gridview) {
+events.afterRender = function (data, gridview) {
     // Do something after the grid is rendered on screen
     // gridview is the SlickGrid grid object
         
     renderCharts(data);
-});
+};
 ```
 
 ## Not Chainable
