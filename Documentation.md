@@ -81,6 +81,12 @@ grid.<b>showHeaderFilter</b>(<i>show</i>)
 
 If true, adds [ext.headerfilter.js plugin created by danny-sg](https://github.com/danny-sg/slickgrid-spreadsheet-plugins)
 
+grid.<b>showPagerStats</b>(<i>show</i>)
+
+>`show` - Defaults to true
+
+If true, shows statistics in the SlickGrid pager when selecting a range of cells.
+
 grid.<b>selectionModel</b>(<i>selectionModel</i>)
 
 >`selectionModel` - Defaults to a Slick.RowSelectionModel
