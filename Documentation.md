@@ -155,6 +155,29 @@ grid.filter(function(item){
 
 For each item in the data of the grid, any filters in the callback will be run.
 
+grid.<b>grouping</b>(<i>array</i>)
+
+>`array` - An array of 1 or more groupings
+
+```javascript
+grid.grouping([
+    {
+        getter: "duration",
+        formatter :function (g) {
+            return "Duration:  " + g.value + "  <span style='color:green'>(" + g.count + " items</span>";
+        },
+        aggregators: [
+            new Slick.Data.Aggregators.Sum("duration"),
+            new Slick.Data.Aggregators.Sum("cost")
+        ],
+        aggregateCollapsed: true,
+        lazyTotalsCalculation: true
+    }
+]);
+```
+
+If you want to remove a grouping, passing an empty array will suffice.
+
 grid.<b>render</b>(<i>[data]</i>)
 
 >`data` - Optional array
