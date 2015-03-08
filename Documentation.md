@@ -139,6 +139,22 @@ grid.<b>resize</b>(<i></i>)
 
 Calls the Slickgrid `.resizeCanvas()` and `.invalidate()` functions to update the grid's width. If the grid hasn't been rendered yet, this will do nothing.
 
+grid.<b>filter</b>(<i>callback</i>)
+
+>`callback` - Callback function with params
+
+```javascript
+grid.filter(function(item){
+    if (!item['show']) {
+        return false;
+    }
+    
+    return true;
+});
+```
+
+For each item in the data of the grid, any filters in the callback will be run.
+
 grid.<b>render</b>(<i>[data]</i>)
 
 >`data` - Optional array
