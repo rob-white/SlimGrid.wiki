@@ -12,3 +12,4 @@
 
 * [Column Span](http://rob-white.github.io/SlimGrid/examples/example-7.htm)
 
+* [Micro Templates](http://rob-white.github.io/SlimGrid/examples/example-8.htm)
