@@ -178,6 +178,25 @@ grid.grouping([
 
 If you want to remove a grouping, passing an empty array will suffice.
 
+grid.<b>plugins</b>(<i>callback</i>)
+
+>`callback` - Callback function with params
+
+```javascript
+grid.plugins(function(gridview){
+    // Create an instance of the RowMoveManager plugin
+    var moveRowsPlugin = new Slick.RowMoveManager();
+    // Apply any events available to that plugin (if you want)
+    moveRowsPlugin.onBeforeMoveRows.subscribe(function (e, data) {
+    
+    });
+    // Register the plugin with Slickgrid grid object
+    gridview.registerPlugin(moveRowsPlugin);
+});
+```
+
+Allows you to attach any plugins into the grid that aren't already included with SlimGrid.
+
 grid.<b>render</b>(<i>[data]</i>)
 
 >`data` - Optional array
