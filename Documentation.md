@@ -34,7 +34,12 @@ grid.<b>columns</b>(<i>[columns]</i>)
 // Getter
 var columns = grid.columns();
 // Setter
-grid.columns(['id', 'user', 'state', 'city']);
+var columns = [
+    { id: 0, name: 'column1', field: 0 },
+    { id: 1, name: 'column2', field: 1 },
+    { id: 2, name: 'column3', field: 2 }
+];
+grid.columns(columns);
 ```
 
 This is **not required** when creating a SlimGrid. SlimGrid will automatically use columns retrieved from any data set it receives. If you don't pass the `columns` parameter to this function, it will simply return an array of the columns of the grid.
