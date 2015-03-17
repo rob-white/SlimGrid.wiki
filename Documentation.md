@@ -116,7 +116,7 @@ grid.<b>addRows</b>(<i>rows</i>)
 
 ```javascript
 // Adds a multiple rows to the top of the dataset
-var row = [
+var rows = [
     { id: 290, state: "Texas", city: "Austin", road: "I-35" },
     { id: 291, state: "Texas", city: "Dallas", road: "360" }
 ];
