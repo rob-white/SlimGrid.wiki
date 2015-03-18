@@ -15,3 +15,5 @@
 * [Micro Templates](http://rob-white.github.io/SlimGrid/examples/example-8.htm)
 
 * [Row Re-order/Drag](http://rob-white.github.io/SlimGrid/examples/example-9.htm)
+
+* [Angular.js Example](http://rob-white.github.io/SlimGrid/examples/example-10.htm)
