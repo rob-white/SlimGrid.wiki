@@ -17,3 +17,6 @@
 * [Row Re-order/Drag](http://rob-white.github.io/SlimGrid/examples/example-9.htm)
 
 * [Angular.js Example](http://rob-white.github.io/SlimGrid/examples/example-10.htm)
+
+* [D3.js + SlimGrid Example](http://rob-white.github.io/SlimGrid/examples/example-13.htm)
+
