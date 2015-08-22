@@ -195,8 +195,10 @@ grid.plugins(function(gridview){
     moveRowsPlugin.onBeforeMoveRows.subscribe(function (e, data) {
     
     });
-    // Register the plugin with Slickgrid grid object
-    gridview.registerPlugin(moveRowsPlugin);
+    // Return either a single plugin or an array of plugins to be registered
+    return [
+        moveRowsPlugin
+    ];
 });
 ```
 
