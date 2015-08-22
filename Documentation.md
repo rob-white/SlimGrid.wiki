@@ -196,9 +196,8 @@ grid.plugins(function(gridview){
     
     });
     // Return either a single plugin or an array of plugins to be registered
-    return [
-        moveRowsPlugin
-    ];
+    // eg. return [moveRowsPlugin, ...];
+    return moveRowsPlugin;
 });
 ```
 
