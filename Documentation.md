@@ -1,7 +1,7 @@
 # Create an Instance
 
 ```javascript
-var grid = SlimGrid();
+var grid = new SlimGrid();
 ```
 
 # Public Functions
